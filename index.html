@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Similarity between Steam games</title>
+    <link href="https://fonts.googleapis.com/css?family=Bree+Serif|Merriweather:400,300,300italic,400italic,700,700italic" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <div id="controls">
+      <select id="dataset-selector">
+        <option value="top100in2weeks">Top 100 in 2 weeks</option>
+        <option value="top1000owned">Top 1000 owned</option>
+      </select>
+      <input type="text" id="search" placeholder="Search games..." autocomplete="off">
+      <button id="reset-zoom">Reset zoom</button>
+    </div>
+    <div id="legend">
+      <span class="legend-item"><span class="dot center"></span> Center</span>
+      <span class="legend-item"><span class="dot other"></span> Similar games</span>
+      <span class="legend-item"><span class="dot highlight"></span> Hovered / search match</span>
+    </div>
+    <div id="loading">Loading...</div>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

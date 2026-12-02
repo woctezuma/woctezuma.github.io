@@ -1,0 +1,88 @@
+body, .stage {
+  background: #042029;
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Bree Serif', serif;
+}
+
+#controls {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#controls select,
+#controls input,
+#controls button {
+  background: #0A2933;
+  color: #FCF4DC;
+  border: 1px solid #475B62;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: 'Bree Serif', serif;
+  font-size: 14px;
+}
+
+#controls input {
+  width: 200px;
+}
+
+#controls input:focus {
+  outline: none;
+  border-color: #2176C7;
+}
+
+#controls button {
+  cursor: pointer;
+}
+
+#controls button:hover {
+  background: #475B62;
+}
+
+#legend {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 16px;
+  color: #EAE3CB;
+  font-size: 13px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.center { background: #FCF4DC; }
+.dot.other { background: #C61C6F; }
+.dot.highlight { background: #BD3613; }
+
+#loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #FCF4DC;
+  font-size: 18px;
+  z-index: 5;
+}
+
+svg text {
+  pointer-events: none;
+  user-select: none;
+}

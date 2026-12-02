@@ -1,11 +1,13 @@
 # woctezuma.github.io
 
-This repository contains javascript code to visualize as a graph the similarity between Steam games.
+This repository contains JavaScript code to visualize as a graph the similarity between Steam games.
 
 ## Visualization
 
--   [top100in2weeks](top100in2weeks/),
--   [top1000owned](top1000owned/).
+-   [Top 100 in 2 weeks](?dataset=top100in2weeks)
+-   [Top 1000 owned](?dataset=top1000owned)
+
+Both datasets are available from the [main page](.), where you can switch between them, search for games, and reset the zoom.
 
 ## References
 
@@ -13,4 +15,3 @@ This repository contains javascript code to visualize as a graph the similarity 
 -   [`steam-descriptions`](https://github.com/woctezuma/steam-descriptions): retrieve games with similar store descriptions,
 -   [`download-steam-banners`](https://github.com/woctezuma/download-steam-banners): retrieve games with similar store banners,
 -   [`download-steam-screenshots`](https://github.com/woctezuma/download-steam-screenshots): retrieve games with similar store screenshots.
-
