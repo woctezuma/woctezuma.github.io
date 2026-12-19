@@ -15,8 +15,14 @@ jobs:
           node-version: 20
       - name: Syntax-check all JavaScript files
         run: |
-          for f in js/*.js .github/workflows/*.js; do
-            node --check "$f" && echo "OK: $f"
-          done
+          set -e
+          while IFS= read -r -d '' f; do
+            node --check "$f"
+            echo "OK: $f"
+          done < <(find js .github/workflows tests -type f -name '*.js' -print0)
       - name: Validate datasets with Node
         run: node .github/workflows/check-data.js
+      - name: Run browser smoke tests
+        env:
+          CHROME_BIN: google-chrome
+        run: node --test tests/smoke.test.js
