@@ -1,0 +1,22 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+    branches: [master]
+
+jobs:
+  js-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check all JavaScript files
+        run: |
+          for f in js/*.js .github/workflows/*.js; do
+            node --check "$f" && echo "OK: $f"
+          done
+      - name: Validate datasets with Node
+        run: node .github/workflows/check-data.js
