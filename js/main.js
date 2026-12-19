@@ -98,7 +98,9 @@ function render(data) {
     .style("pointer-events", "all");
 
   simulation = d3.forceSimulation(data.nodes)
-    .force("link", d3.forceLink(data.links).id(d => d.name).distance(30))
+    // Links in data/*.json use numeric node indices, which the default
+    // id accessor (d => d.index) resolves. Do not override .id() here.
+    .force("link", d3.forceLink(data.links).distance(30))
     .force("charge", d3.forceManyBody().strength(-100))
     .force("center", d3.forceCenter(width() / 2, height() / 2))
     .force("collision", d3.forceCollide().radius(circleWidth + 2));

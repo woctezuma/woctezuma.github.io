@@ -9,6 +9,10 @@ This repository contains JavaScript code to visualize as a graph the similarity 
 
 Both datasets are available from the [main page](.), where you can switch between them, search for games, and reset the zoom.
 
+The viewer (`index.html`, `css/style.css`, `js/main.js`) uses D3 v7. To add a dataset, drop a `data/<name>.json` file (`nodes` + `links` with numeric node indices) and add an `<option>` to the dataset selector in `index.html`.
+
+CI (`.github/workflows/validate.yml`) syntax-checks the JavaScript and validates every `data/*.json` file.
+
 ## References
 
 -   [Visualization template](https://github.com/aesuli/word2vec_exploration/tree/master/visualization_template),
