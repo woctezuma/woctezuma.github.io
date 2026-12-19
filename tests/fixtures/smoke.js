@@ -81,7 +81,7 @@ function setSearch(viewer, value) {
   input.dispatchEvent(new viewer.win.Event("input", { bubbles: true }));
 }
 
-function finish() {
+async function finish() {
   const payload = {
     results,
     failures: results.filter((result) => !result.passed)
@@ -96,6 +96,7 @@ function finish() {
   output.textContent = btoa(binary);
   document.body.append(output);
   status.textContent = "Finished";
+  await fetch("/tests/fixtures/release");
 }
 
 async function run() {
@@ -273,10 +274,10 @@ async function run() {
     equal(win.getComputedStyle(doc.getElementById("search-results")).left, "10px", "Mobile results left offset");
   });
 
-  finish();
+  await finish();
 }
 
-run().catch((error) => {
+run().catch(async (error) => {
   results.push({ name: "test harness", passed: false, details: error.stack || String(error) });
-  finish();
+  await finish();
 });

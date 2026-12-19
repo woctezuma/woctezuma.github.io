@@ -51,7 +51,7 @@ function init() {
 
   document.getElementById("reset-zoom").addEventListener("click", () => {
     if (svg && zoomBehavior) {
-      svg.interrupt().transition().duration(zoomDuration).call(zoomBehavior.transform, d3.zoomIdentity);
+      svg.transition().duration(zoomDuration).call(zoomBehavior.transform, d3.zoomIdentity);
     }
   });
 
@@ -358,7 +358,7 @@ function focusNode(index) {
     .translate(width() / 2, height() / 2)
     .scale(targetScale)
     .translate(-d.x, -d.y);
-  svg.interrupt().transition().duration(zoomDuration).call(zoomBehavior.transform, transform);
+  svg.transition().duration(zoomDuration).call(zoomBehavior.transform, transform);
 }
 
 function applySearchFilter() {
