@@ -39,6 +39,10 @@ function findChrome() {
 }
 
 async function startServer() {
+  let releaseGate;
+  const gate = new Promise((resolve) => {
+    releaseGate = resolve;
+  });
   const server = http.createServer((request, response) => {
     const url = new URL(request.url, "http://127.0.0.1");
     let pathname;
@@ -47,6 +51,19 @@ async function startServer() {
     } catch {
       response.writeHead(400);
       response.end("Bad request");
+      return;
+    }
+    if (pathname === "/tests/fixtures/load-gate") {
+      gate.then(() => {
+        response.writeHead(200, { "Content-Type": "image/svg+xml", "Cache-Control": "no-store" });
+        response.end('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>');
+      });
+      return;
+    }
+    if (pathname === "/tests/fixtures/release") {
+      releaseGate();
+      response.writeHead(204, { "Cache-Control": "no-store" });
+      response.end();
       return;
     }
     if (pathname === "/") pathname = "/index.html";
@@ -86,7 +103,6 @@ async function runChrome(chromeBin, origin, profile) {
     "--run-all-compositor-stages-before-draw",
     `--user-data-dir=${profile}`,
     "--window-size=1000,700",
-    "--virtual-time-budget=120000",
     "--dump-dom",
     `${origin}/tests/fixtures/smoke.html`
   ];
