@@ -13,19 +13,29 @@
   </head>
   <body>
     <div id="controls">
-      <select id="dataset-selector">
-        <option value="top100in2weeks">Top 100 in 2 weeks</option>
-        <option value="top1000owned">Top 1000 owned</option>
-      </select>
-      <input type="text" id="search" placeholder="Search games..." autocomplete="off">
-      <button id="reset-zoom">Reset zoom</button>
+      <div class="control-group">
+        <label for="dataset-selector">Dataset</label>
+        <select id="dataset-selector">
+          <option value="top100in2weeks">Top 100 in 2 weeks</option>
+          <option value="top1000owned">Top 1000 owned</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="search">Search games</label>
+        <input type="search" id="search" placeholder="Search games..." autocomplete="off" aria-controls="search-results">
+      </div>
+      <button type="button" id="reset-zoom">Reset zoom</button>
     </div>
-    <div id="legend">
+    <aside id="search-results" aria-label="Search results" hidden>
+      <p id="search-summary" aria-live="polite"></p>
+      <ul id="search-results-list"></ul>
+    </aside>
+    <div id="legend" role="group" aria-label="Graph legend">
       <span class="legend-item"><span class="dot center"></span> Center</span>
       <span class="legend-item"><span class="dot other"></span> Similar games</span>
       <span class="legend-item"><span class="dot highlight"></span> Hovered / search match</span>
     </div>
-    <div id="loading">Loading...</div>
+    <div id="loading" role="status" aria-live="polite" aria-atomic="true">Loading...</div>
     <script src="https://d3js.org/d3.v7.min.js"></script>
     <script src="js/main.js"></script>
   </body>
