@@ -217,7 +217,15 @@ async function run() {
 
     setSearch(viewer, "");
     doc.getElementById("reset-zoom").click();
-    await waitFor(() => svg.__zoom && svg.__zoom.k === 1, "Reset zoom did not restore the original scale");
+    await waitFor(
+      () => svg.__zoom &&
+        Math.abs(svg.__zoom.k - 1) < 1e-6 &&
+        Math.abs(svg.__zoom.x) < 1e-6 &&
+        Math.abs(svg.__zoom.y) < 1e-6,
+      "Reset zoom did not restore the identity transform"
+    ).catch((error) => {
+      throw new Error(`${error.message}; final transform: ${JSON.stringify(svg.__zoom)}`);
+    });
     const hiddenAfterReset = texts.filter((text) => text.style.display === "none");
     assert(hiddenAfterReset.length > 0, "Dense labels should be hidden again after reset");
   });
